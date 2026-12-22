@@ -1,0 +1,18 @@
+body {
+  background-color: var(--color-bg);
+  font-family: "Inter", sans-serif;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("./assets/fonts/Inter-VariableFont_opsz\,wght.ttf");
+  font-weight: 100 900;
+}
+
+:root {
+  /* colors */
+  --color-primary: #2a3647;
+  --color-accent: #124658;
+  --color-white: #ffffff;
+  --color-bg: #f6f7f8;
+}
