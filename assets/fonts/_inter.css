@@ -1,53 +1,53 @@
 @font-face {
     font-family: 'Inter';
-    src: url(./assets/fonts/static/Inter_18pt-Thin.ttf);
+    src: url(../fonts/static/Inter_Thin.ttf);
     font-weight: 100;
 }
 
 @font-face {
     font-family: 'Inter';
-    src: url(./assets/fonts/static/Inter_18pt-ExtraLight.ttf);
+    src: url(../fonts/static/Inter_ExtraLight.ttf);
     font-weight: 200;
 }
 
 @font-face {
     font-family: 'Inter';
-    src: url(./assets/fonts/static/Inter_18pt-Light.ttf);
+    src: url(../fonts/static/Inter_Light.ttf);
     font-weight: 300;
 }
 
 @font-face {
     font-family: 'Inter';
-    src: url(./assets/fonts/static/Inter_18pt-Regular.ttf);
+    src: url(../fonts/static/Inter_Regular.ttf);
     font-weight: 400;
 }
 
 @font-face {
     font-family: 'Inter';
-    src: url(./assets/fonts/static/Inter_18pt-Medium.ttf);
+    src: url(../fonts/static/Inter_Medium.ttf);
     font-weight: 500;
 }
 
 @font-face {
     font-family: 'Inter';
-    src: url(./assets/fonts/static/Inter_18pt-SemiBold.ttf);
+    src: url(../fonts/static/Inter_SemiBold.ttf);
     font-weight: 600;
 }
 
 @font-face {
     font-family: 'Inter';
-    src: url(./assets/fonts/static/Inter_18pt-Bold.ttf);
+    src: url(../fonts/static/Inter_Bold.ttf);
     font-weight: 700;
 }
 
 @font-face {
     font-family: 'Inter';
-    src: url(./assets/fonts/static/Inter_18pt-ExtraBold.ttf);
+    src: url(../fonts/static/Inter_ExtraBold.ttf);
     font-weight: 800;
 }
 
 @font-face {
     font-family: 'Inter';
-    src: url(./assets/fonts/static/Inter_18pt-Black.ttf);
+    src: url(../fonts/static/Inter_Black.ttf);
     font-weight: 900;
 }
