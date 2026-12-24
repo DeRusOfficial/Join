@@ -1,0 +1,17 @@
+.metrics {
+  display: flex;
+  gap: 24px;
+}
+
+.metric-card {
+  background-color: var(--color-white);
+  color: var(--color-primary);
+  padding: 24px 48px;
+  border-radius: 30px;
+  text-align: center;
+}
+
+.metric-card span {
+  font-size: 64px;
+  font-weight: 600;
+}
