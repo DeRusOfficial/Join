@@ -1,12 +1,26 @@
 .metrics {
   display: flex;
-  gap: 24px;
+  flex-direction: column;
+  gap: 28px;
+  max-width: 560px;
+}
+
+.metrics-row {
+  display: flex;
+  gap: 28px;
 }
 
 .metric-card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 168px;
+  padding: 0 16px;
+  box-sizing: border-box;
   background-color: var(--color-white);
   color: var(--color-primary);
-  padding: 24px 48px;
   border-radius: 30px;
   text-align: center;
 }
@@ -14,4 +28,9 @@
 .metric-card span {
   font-size: 64px;
   font-weight: 600;
+}
+
+.metric-card p {
+  margin: 0;
+  font-size: 20px;
 }
