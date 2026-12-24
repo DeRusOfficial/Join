@@ -1,147 +1,84 @@
-import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-import { getAuth, onAuthStateChanged, signInAnonymously } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-import {
-    getFirestore,
-    collection,
-    doc,
-    setDoc,
-    addDoc,
-    getDoc,
-    getDocs,
-    updateDoc,
-    deleteDoc,
-    onSnapshot
-} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+const BASE_URL = "https://join-28820-default-rtdb.europe-west1.firebasedatabase.app/";
 
-const firebaseConfig = {
-  apiKey: "AIzaSyDR2M9lBEm0M51ELGi5cdfUcf1OaAl7ko8",
-  authDomain: "join-28820.firebaseapp.com",
-  databaseURL: "https://join-28820-default-rtdb.europe-west1.firebasedatabase.app",
-  projectId: "join-28820",
-  storageBucket: "join-28820.firebasestorage.app",
-  messagingSenderId: "975467943945",
-  appId: "1:975467943945:web:622b35433eb567f06640d8"
-};
+async function onloadFunc() {
+    await getSpecificData('tasks');
+}
 
-const app = initializeApp(firebaseConfig);
-const db = getFirestore(app);
-const auth = getAuth();
-// let testID;
+/**
+ * Get the items/data of specific database
+ * @param {string} path - path to find needed database from BASE_URL - 'users', 'tasks' or 'contacts' 
+ */
+async function getSpecificData(path) {
+    let dataResponse = await getAllData(path);
+    let itemsArr = [];
+    let dataKeysArr = Object.keys(dataResponse);
 
-await signInAsGuest();
-await getCurrentUser();
-async function getCurrentUser() {
-    const user = auth.currentUser;
-    if (!user) {
-        console.log('Niemand eingeloggt');
-    } else {
-        console.log('User: ', user.uid);
+    for (let index = 0; index < dataKeysArr.length; index++) {
+        itemsArr.push({
+            id: dataKeysArr[index],
+            [path]: dataResponse[dataKeysArr[index]]
+        });
+        
     }
+    console.log(itemsArr)
 }
 
-
-
-await getUID('tasks');
-await getItemsOfDatabases('users');
-
+/**
+ * Get all items/data of the database
+ * @param {string} path - path to find needed database from BASE_URL - 'users', 'tasks' or 'contacts' 
+ */
+async function getAllData(path="") {
+    let response = await fetch(BASE_URL + path + '.json');
+    let responseToJson = await response.json();
+    return responseToJson;
+}
 
 /**
- * Shows all items of a database
- * @param {string} col - collection / database like 'users', 'tasks' and 'contacts' 
+ * Add some data
+ * @param {string} path - path to find needed database from BASE_URL - 'users', 'tasks' or 'contacts' 
+ * @param {map} data={} - object with items, which will be added 
  */
-async function getItemsOfDatabases(col) {
-    let items = await getUID(col);
-    items.forEach(item => {
-        console.log(item)
+async function postData(path="", data={}) {
+    let response = await fetch(BASE_URL + path + '.json', {
+        method: "POST",
+        header: {
+            "Content-Type": "application/json",
+        },
+        body: JSON.stringify(data)
     });
+    let responseToJson = await response.json();
+    return responseToJson;
 }
 
 /**
- * Shows the docs of needed collection (with other word - shows the items of needed database)
- * @param {string} col - collection / needed database like 'users', 'tasks' and 'contacts' 
+ * Delete some data
+ * @param {string} path - path to find needed database from BASE_URL - 'users', 'tasks' or 'contacts' 
  */
-async function getUID(col) {
-    const snapshot = await getDocs(collection(db, col));
-    const items = snapshot.docs.map((d) => ({
-        id: d.id,
-        ...d.data()
-    }));
-    console.log(items)
-    return items;
+async function deleteData(path="") {
+    let response = await fetch(BASE_URL + path + '.json', {
+        method: "DELETE"
+    });
+    return responseToJson = await response.json();
+}
+
+/**
+ * Overwrite all and add current data
+ * @param {string} path - path to find needed database from BASE_URL - 'users', 'tasks' or 'contacts' 
+ * @param {map} data={} - object with items, that will overwrite old data
+ */
+async function putData(path="", data={}) {
+        let response = await fetch(BASE_URL + path + '.json', {
+        method: "PUT",
+        header: {
+            "Content-Type": "application/json",
+        },
+        body: JSON.stringify(data)
+    });
+    return responseToJson = await response.json();
 }
 
 
-async function signInAsGuest() {
-    const result = await signInAnonymously(auth);
-    console.log('Guest-UID: ', result.user.uid);    
-}
 
-
-
-// Funktion, um die Databases mit entsprechenden Daten gefüllt. Nur zu Demonstrationszwecken
-
-// let data = [
-//     {
-//       "name": "Ben Hoffmann",
-//       "phone": "+49 30 23125102",
-//       "email": "ben.hoffmann@example.com"
-//     },
-//     {
-//       "name": "Clara Neumann",
-//       "phone": "+49 30 23125103",
-//       "email": "clara.neumann@example.com"
-//     },
-//     {
-//       "name": "David Schulz",
-//       "phone": "+49 40 66969104",
-//       "email": "david.schulz@example.com"
-//     },
-//     {
-//       "name": "Elena Rossi",
-//       "phone": "+49 40 66969105",
-//       "email": "elena.rossi@example.com"
-//     },
-//     {
-//       "name": "Felix Wagner",
-//       "phone": "+49 40 66969106",
-//       "email": "felix.wagner@example.com"
-//     },
-//     {
-//       "name": "Hannah Klein",
-//       "phone": "+49 69 90009107",
-//       "email": "hannah.klein@example.com"
-//     },
-//     {
-//       "name": "Jonas Richter",
-//       "phone": "+49 69 90009108",
-//       "email": "jonas.richter@example.com"
-//     },
-//     {
-//       "name": "Laura Vogel",
-//       "phone": "+49 69 90009109",
-//       "email": "laura.vogel@example.com"
-//     },
-//     {
-//       "name": "Mehmet Yilmaz",
-//       "phone": "+49 89 99998110",
-//       "email": "mehmet.yilmaz@example.com"
-//     },
-//     {
-//       "name": "Sophie Lang",
-//       "phone": "+49 89 99998111",
-//       "email": "sophie.lang@example.com"
-//     },
-//     {
-//       "name": "Tim Krause",
-//       "phone": "+49 89 99998112",
-//       "email": "tim.krause@example.com"
-//     }
-// ]
-
-// addNeededDocs(data);
-
-// function addNeededDocs(data) {
-//     data.forEach(item => {
-//         addDoc(collection(db, 'test'), item);
-//     })
+// async function addEditSingleUser(id=7, user={name: 'Sergej'}) {
+//     putData(`names/${id}`, user)
 // }
