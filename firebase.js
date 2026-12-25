@@ -1,16 +1,36 @@
 const BASE_URL = "https://join-28820-default-rtdb.europe-west1.firebasedatabase.app/";
+let itemsArr = [];
+
 
 async function onloadFunc() {
-    await getSpecificData('tasks');
+    await getSpecificData('contacts');
+}
+
+
+/**
+ * Edit the value or data of a specific database
+ * @param {string} path - path for determining the required database, based on BASE_URL - 'users', 'tasks' or 'contacts'
+ * @param {number} index - index of the received data for which the key is to be retrieved
+ * @param {string} editKey - key whose value is to be changed
+ * @param {object} newData - array containing the key and value to be changed
+ * Example: editSpecificData('contacts', 4, 'phone', '+7 810 707 23 77');
+ */
+async function editSpecificData(path, index, editKey, newData) {
+    let receivedData = await getSpecificData(path)
+    let key = `${receivedData[index].id}/${editKey}`
+    let data = {
+        [key]:newData
+    }
+    await patchData(path, data);
 }
 
 /**
- * Get the items/data of specific database
- * @param {string} path - path to find needed database from BASE_URL - 'users', 'tasks' or 'contacts' 
+ * Retrieve values/data from a specific database
+ * @param {string} path - path for determining the required database, based on BASE_URL - 'users', 'tasks' or 'contacts'
  */
 async function getSpecificData(path) {
     let dataResponse = await getAllData(path);
-    let itemsArr = [];
+    itemsArr = [];
     let dataKeysArr = Object.keys(dataResponse);
 
     for (let index = 0; index < dataKeysArr.length; index++) {
@@ -20,12 +40,12 @@ async function getSpecificData(path) {
         });
         
     }
-    console.log(itemsArr)
+    return itemsArr;
 }
 
 /**
- * Get all items/data of the database
- * @param {string} path - path to find needed database from BASE_URL - 'users', 'tasks' or 'contacts' 
+ * Retrieve all values/data from the database
+ * @param {string} path - path for determining the required database, based on BASE_URL - 'users', 'tasks' or 'contacts'
  */
 async function getAllData(path="") {
     let response = await fetch(BASE_URL + path + '.json');
@@ -34,9 +54,9 @@ async function getAllData(path="") {
 }
 
 /**
- * Add some data
- * @param {string} path - path to find needed database from BASE_URL - 'users', 'tasks' or 'contacts' 
- * @param {map} data={} - object with items, which will be added 
+ * Add data
+ * @param {string} path - path for determining the required database, based on BASE_URL - 'users', 'tasks' or 'contacts'
+ * @param {map} data={} - object with values ​​that is being added
  */
 async function postData(path="", data={}) {
     let response = await fetch(BASE_URL + path + '.json', {
@@ -51,20 +71,25 @@ async function postData(path="", data={}) {
 }
 
 /**
- * Delete some data
- * @param {string} path - path to find needed database from BASE_URL - 'users', 'tasks' or 'contacts' 
+ * Change specific data
+ * @param {string} path - path for determining the required database, based on BASE_URL - 'users', 'tasks' or 'contacts'
+ * @param {map} data={} - object with values ​​that modifies specific data
  */
-async function deleteData(path="") {
-    let response = await fetch(BASE_URL + path + '.json', {
-        method: "DELETE"
+async function patchData(path="", data={}) {
+        let response = await fetch(BASE_URL + path + '.json', {
+        method: "PATCH",
+        header: {
+            "Content-Type": "application/json",
+        },
+        body: JSON.stringify(data)
     });
     return responseToJson = await response.json();
 }
 
 /**
- * Overwrite all and add current data
- * @param {string} path - path to find needed database from BASE_URL - 'users', 'tasks' or 'contacts' 
- * @param {map} data={} - object with items, that will overwrite old data
+ * Add or overwrite values/data (deletes all values ​​that are not specified)
+ * @param {string} path - path for determining the required database, based on BASE_URL - 'users', 'tasks' or 'contacts'
+ * @param {map} data={} - object containing values ​​that deletes and overwrites old data
  */
 async function putData(path="", data={}) {
         let response = await fetch(BASE_URL + path + '.json', {
@@ -77,8 +102,13 @@ async function putData(path="", data={}) {
     return responseToJson = await response.json();
 }
 
-
-
-// async function addEditSingleUser(id=7, user={name: 'Sergej'}) {
-//     putData(`names/${id}`, user)
-// }
+/**
+ * Delete data
+ * @param {string} path - path for determining the required database, based on BASE_URL - 'users', 'tasks' or 'contacts'
+ */
+async function deleteData(path="") {
+    let response = await fetch(BASE_URL + path + '.json', {
+        method: "DELETE"
+    });
+    return responseToJson = await response.json();
+}
