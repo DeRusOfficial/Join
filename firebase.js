@@ -1,5 +1,4 @@
 const BASE_URL = "https://join-28820-default-rtdb.europe-west1.firebasedatabase.app/";
-let itemsArr = [];
 
 
 async function onloadFunc() {
@@ -30,17 +29,17 @@ async function editSpecificData(path, index, editKey, newData) {
  */
 async function getSpecificData(path) {
     let dataResponse = await getAllData(path);
-    itemsArr = [];
+    let dataArr = [];
     let dataKeysArr = Object.keys(dataResponse);
 
     for (let index = 0; index < dataKeysArr.length; index++) {
-        itemsArr.push({
+        dataArr.push({
             id: dataKeysArr[index],
             [path]: dataResponse[dataKeysArr[index]]
         });
         
     }
-    return itemsArr;
+    return dataArr;
 }
 
 /**
