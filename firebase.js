@@ -1,10 +1,8 @@
 const BASE_URL = "https://join-28820-default-rtdb.europe-west1.firebasedatabase.app/";
 
-
 async function onloadFunc() {
     await getSpecificData('contacts');
 }
-
 
 /**
  * Edit the value or data of a specific database
