@@ -1,9 +1,7 @@
-const BASE_URL = "https://join-28820-default-rtdb.europe-west1.firebasedatabase.app/"
+function goToSignUp() {
+    location.href = "pages/sign_up/index.html"
+}
 
-getDatabase();
-
-async function getDatabase(path="contacts") {
-    let response = await fetch(BASE_URL + path + ".json");
-    let responseToJson = await response.json();
-    console.log(responseToJson)
+function goToSummary() {
+    location.href = "pages/summary/index.html"
 }

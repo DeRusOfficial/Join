@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../../style.css" />
+    <link rel="stylesheet" href="../../assets/fonts/_inter.css" />
+    <link rel="stylesheet" href="./style.css" />
+
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="../../assets/icons/favicon/favicon-32x32.png"
+    />
+    <title>Join | Summary</title>
+  </head>
+  <body>
+    <main>
+      <div class="headline">
+        <h1>Join 360</h1>
+        <p>Key Metrics at a Glance</p>
+      </div>
+      <section class="metrics">
+        <div class="metrics-row">
+          <div class="metric-card">
+            <span id="todo-count">0</span>
+            <p>To-do</p>
+          </div>
+          <div class="metric-card">
+            <span id="done-count">0</span>
+            <p>Done</p>
+          </div>
+        </div>
+        <div class="metrics-row">
+          <div class="metric-card">
+            <span id="board-count">0</span>
+            <p>Tasks in Board</p>
+          </div>
+          <div class="metric-card">
+            <span id="progress-count">0</span>
+            <p>Tasks in Progress</p>
+          </div>
+          <div class="metric-card">
+            <span id="feedback-count">0</span>
+            <p>Awaiting Feedback</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="../../script.js"></script>
+    <script src="../../firebase.js"></script>
+    <script src="./script.js"></script>
+  </body>
+</html>
