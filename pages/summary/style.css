@@ -55,3 +55,29 @@
   margin: 0;
   font-size: 20px;
 }
+
+.metric-card-wide {
+  flex-direction: row;
+  gap: 18px;
+}
+
+.metric-icon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 69px;
+  height: 69px;
+  border-radius: 50%;
+  background-color: var(--color-primary);
+}
+
+.metric-icon img {
+  width: 28px;
+  filter: brightness(0) invert(1);
+}
+
+.metric-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
