@@ -50,16 +50,22 @@ a {
     display: flex;
     flex-direction: row;
     align-items: center;
+}
+
+.menu__navbar-pages > li > a {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
     gap: 8px;
 }
 
-.menu__navbar-pages > li > div {
+.menu__navbar-pages > li > a > div {
     width: 30px;
     height: 30px;
     margin-left: 56px;
 
     display: flex;
-    flex-direction: row;
     justify-content: flex-start;
     align-items: center;
 }
@@ -72,7 +78,7 @@ a {
     color: var(--color-white);
 }
 
-.menu__navbar-pages > li:hover svg path {
+.menu__navbar-pages > li:hover a > div > svg > path {
     fill: var(--color-white);
 }
 
@@ -80,11 +86,11 @@ a {
     background-color: #091931;
 }
 
-.active a {
+.active > a > span {
     color: var(--color-white);
 }
 
-.active > svg path {
+.active > a > div > svg path {
     fill: var(--color-white);
 }
 
