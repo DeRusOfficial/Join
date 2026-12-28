@@ -20,7 +20,7 @@
   margin: 0;
   box-sizing: border-box;
   scroll-behavior: smooth;
-  transition: all 255ms;
+  transition: all 125ms;
 }
 
 body {
@@ -28,8 +28,13 @@ body {
   font-family: "Inter", sans-serif;
 }
 
+.page-flex {
+  display: flex;
+  flex-direction: row;
+}
+
 button {
-  border: none;
+  border: unset;
   cursor: pointer;
   background-color: rgba(0, 0, 0, 0);
   padding: 16px;
@@ -71,4 +76,16 @@ button {
   outline: 1px solid var(--dark-btn-click);
   outline-offset: -1px;
   box-shadow: var(--btn-shadow);
+}
+
+.active-link {
+    background-color: #091931;
+}
+
+.active-link > a > span {
+    color: var(--color-white);
+}
+
+.active-link > a > div > svg path {
+    fill: var(--color-white);
 }

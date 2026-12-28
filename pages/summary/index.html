@@ -3,14 +3,17 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="../../style.css" />
+    <link rel="stylesheet" href="../../global.css" />
     <link rel="stylesheet" href="../../assets/fonts/_inter.css" />
+    <link rel="stylesheet" href="../../components/sidebar/sidebar.css" />
     <link rel="stylesheet" href="./style.css" />
 
     <link rel="icon" type="image/png" sizes="32x32" href="../../assets/icons/favicon/favicon-32x32.png" />
     <title>Join | Summary</title>
   </head>
-  <body>
+  <body class="page-flex" onload="loadSidebar()">
+    <aside id="sidebar" class="sidebar"></aside>
+
     <main>
       <div class="headline">
         <h1>Join 360</h1>
@@ -56,6 +59,7 @@
 
     <script src="../../script.js"></script>
     <script src="../../firebase.js"></script>
+    <script src="../../components/sidebar/sidebar.js"></script>
     <script src="./script.js"></script>
   </body>
 </html>
