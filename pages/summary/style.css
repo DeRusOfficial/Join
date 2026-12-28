@@ -246,3 +246,27 @@ main {
     font-size: 36px;
   }
 }
+
+@media (max-width: 768px) {
+  .greeting {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--color-bg);
+    animation: hide-greeting 400ms ease-in 1500ms forwards;
+  }
+
+  .greeting-seen {
+    display: none;
+  }
+}
+
+@keyframes hide-greeting {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
