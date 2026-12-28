@@ -1,10 +1,11 @@
 /**
- * Loads all tasks and shows the counts on the summary page
+ * Loads all tasks and shows the metrics on the summary page
  */
 async function initSummary() {
   let data = await getAllData("tasks");
   let tasks = Object.values(data || {});
   renderTaskCounts(tasks);
+  renderNextDeadline(tasks);
 }
 
 /**
@@ -12,11 +13,12 @@ async function initSummary() {
  * @param {Array} tasks - all tasks from the database
  */
 function renderTaskCounts(tasks) {
-  setCount("board-count", tasks.length);
-  setCount("todo-count", countByStatus(tasks, "todo"));
-  setCount("progress-count", countByStatus(tasks, "inprogress"));
-  setCount("feedback-count", countByStatus(tasks, "awaitfeedback"));
-  setCount("done-count", countByStatus(tasks, "done"));
+  setText("board-count", tasks.length);
+  setText("todo-count", countByStatus(tasks, "todo"));
+  setText("progress-count", countByStatus(tasks, "inprogress"));
+  setText("feedback-count", countByStatus(tasks, "awaitfeedback"));
+  setText("done-count", countByStatus(tasks, "done"));
+  setText("urgent-count", countUrgent(tasks));
 }
 
 /**
@@ -30,12 +32,54 @@ function countByStatus(tasks, status) {
 }
 
 /**
- * Writes a number into an element
- * @param {string} id - id of the element
- * @param {number} count - number to show
+ * Counts the urgent tasks that are not done yet
+ * @param {Array} tasks - all tasks from the database
+ * @returns {number} number of open urgent tasks
  */
-function setCount(id, count) {
-  document.getElementById(id).innerHTML = count;
+function countUrgent(tasks) {
+  return tasks.filter((task) => task.priority === "urgent" && task.status !== "done").length;
+}
+
+/**
+ * Shows the next deadline of all open tasks
+ * @param {Array} tasks - all tasks from the database
+ */
+function renderNextDeadline(tasks) {
+  let today = new Date().setHours(0, 0, 0, 0);
+  let openTasks = tasks.filter((task) => task.dueDate && task.status !== "done");
+  let dates = openTasks.map((task) => parseDate(task.dueDate));
+  let upcoming = dates.filter((date) => date >= today).sort((a, b) => a - b);
+  if (upcoming.length > 0) {
+    setText("deadline-date", formatDate(upcoming[0]));
+  }
+}
+
+/**
+ * Turns a date text into a date object
+ * @param {string} text - date like '08.01.2027'
+ * @returns {Date} date object
+ */
+function parseDate(text) {
+  let [day, month, year] = text.split(".");
+  return new Date(year, month - 1, day);
+}
+
+/**
+ * Formats a date for the summary page
+ * @param {Date} date - date to format
+ * @returns {string} date like 'January 8, 2027'
+ */
+function formatDate(date) {
+  return date.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
+}
+
+/**
+ * Writes a text or number into an element
+ * @param {string} id - id of the element
+ * @param {string|number} text - content to show
+ */
+function setText(id, text) {
+  document.getElementById(id).innerHTML = text;
 }
 
 initSummary();
