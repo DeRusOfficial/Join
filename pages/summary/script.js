@@ -2,10 +2,26 @@
  * Loads all tasks and shows the metrics on the summary page
  */
 async function initSummary() {
+  setText("greeting", getGreeting(new Date().getHours()) + "!");
   let data = await getAllData("tasks");
   let tasks = Object.values(data || {});
   renderTaskCounts(tasks);
   renderNextDeadline(tasks);
+}
+
+/**
+ * Returns the greeting for the time of day
+ * @param {number} hour - current hour from 0 to 23
+ * @returns {string} greeting like 'Good morning'
+ */
+function getGreeting(hour) {
+  if (hour >= 5 && hour < 12) {
+    return "Good morning";
+  }
+  if (hour >= 12 && hour < 18) {
+    return "Good afternoon";
+  }
+  return "Good evening";
 }
 
 /**
@@ -37,7 +53,9 @@ function countByStatus(tasks, status) {
  * @returns {number} number of open urgent tasks
  */
 function countUrgent(tasks) {
-  return tasks.filter((task) => task.priority === "urgent" && task.status !== "done").length;
+  return tasks.filter(
+    (task) => task.priority === "urgent" && task.status !== "done",
+  ).length;
 }
 
 /**
@@ -46,7 +64,9 @@ function countUrgent(tasks) {
  */
 function renderNextDeadline(tasks) {
   let today = new Date().setHours(0, 0, 0, 0);
-  let openTasks = tasks.filter((task) => task.dueDate && task.status !== "done");
+  let openTasks = tasks.filter(
+    (task) => task.dueDate && task.status !== "done",
+  );
   let dates = openTasks.map((task) => parseDate(task.dueDate));
   let upcoming = dates.filter((date) => date >= today).sort((a, b) => a - b);
   if (upcoming.length > 0) {
@@ -70,7 +90,11 @@ function parseDate(text) {
  * @returns {string} date like 'January 8, 2027'
  */
 function formatDate(date) {
-  return date.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
+  return date.toLocaleDateString("en-US", {
+    month: "long",
+    day: "numeric",
+    year: "numeric",
+  });
 }
 
 /**

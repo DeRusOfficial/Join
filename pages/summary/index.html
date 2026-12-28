@@ -19,57 +19,60 @@
         <h1>Join 360</h1>
         <p>Key Metrics at a Glance</p>
       </div>
-      <section class="metrics">
-        <div class="metrics-row">
-          <a class="metric-card metric-card-wide" href="../board/index.html">
-            <div class="metric-icon">
-              <img src="../../assets/icons/other/edit.svg" alt="" />
-            </div>
-            <div class="metric-text">
-              <span id="todo-count">0</span>
-              <p>To-do</p>
-            </div>
-          </a>
-          <a class="metric-card metric-card-wide" href="../board/index.html">
-            <div class="metric-icon">
-              <img src="../../assets/icons/other/check.svg" alt="" />
-            </div>
-            <div class="metric-text">
-              <span id="done-count">0</span>
-              <p>Done</p>
-            </div>
-          </a>
-        </div>
-        <a class="metric-card metric-card-urgent" href="../board/index.html">
-          <div class="urgent-info">
-            <div class="metric-icon metric-icon-urgent">
-              <img src="../../assets/icons/priority/urgent.svg" alt="" />
-            </div>
-            <div class="metric-text">
-              <span id="urgent-count">0</span>
-              <p>Urgent</p>
-            </div>
+      <div class="summary-content">
+        <section class="metrics">
+          <div class="metrics-row">
+            <a class="metric-card metric-card-wide" href="../board/index.html">
+              <div class="metric-icon">
+                <img src="../../assets/icons/other/edit.svg" alt="" />
+              </div>
+              <div class="metric-text">
+                <span id="todo-count">0</span>
+                <p>To-do</p>
+              </div>
+            </a>
+            <a class="metric-card metric-card-wide" href="../board/index.html">
+              <div class="metric-icon">
+                <img src="../../assets/icons/other/check.svg" alt="" />
+              </div>
+              <div class="metric-text">
+                <span id="done-count">0</span>
+                <p>Done</p>
+              </div>
+            </a>
           </div>
-          <div class="deadline-info">
-            <p id="deadline-date" class="deadline-date">No deadline</p>
-            <p>Upcoming Deadline</p>
+          <a class="metric-card metric-card-urgent" href="../board/index.html">
+            <div class="urgent-info">
+              <div class="metric-icon metric-icon-urgent">
+                <img src="../../assets/icons/priority/urgent.svg" alt="" />
+              </div>
+              <div class="metric-text">
+                <span id="urgent-count">0</span>
+                <p>Urgent</p>
+              </div>
+            </div>
+            <div class="deadline-info">
+              <p id="deadline-date" class="deadline-date">No deadline</p>
+              <p>Upcoming Deadline</p>
+            </div>
+          </a>
+          <div class="metrics-row">
+            <a class="metric-card" href="../board/index.html">
+              <span id="board-count">0</span>
+              <p>Tasks in Board</p>
+            </a>
+            <a class="metric-card" href="../board/index.html">
+              <span id="progress-count">0</span>
+              <p>Tasks in Progress</p>
+            </a>
+            <a class="metric-card" href="../board/index.html">
+              <span id="feedback-count">0</span>
+              <p>Awaiting Feedback</p>
+            </a>
           </div>
-        </a>
-        <div class="metrics-row">
-          <a class="metric-card" href="../board/index.html">
-            <span id="board-count">0</span>
-            <p>Tasks in Board</p>
-          </a>
-          <a class="metric-card" href="../board/index.html">
-            <span id="progress-count">0</span>
-            <p>Tasks in Progress</p>
-          </a>
-          <a class="metric-card" href="../board/index.html">
-            <span id="feedback-count">0</span>
-            <p>Awaiting Feedback</p>
-          </a>
-        </div>
-      </section>
+        </section>
+        <p id="greeting" class="greeting"></p>
+      </div>
     </main>
 
     <script src="../../script.js"></script>
