@@ -29,9 +29,11 @@ function addActive() {
  */
 function showSideBar() {
     return `
-        <div class="sidebar__logo">
-            <img src="../../assets/icons/logo/logo-white.svg" alt="Join logo">
-        </div>
+        <header class="sidebar__header">
+            <a href="../../pages/summary/index.html">
+                <img src="../../assets/icons/logo/logo-white.svg" alt="Join logo">
+            </a>
+        </header>
         <nav class="sidebar__navbar">
             <ul id="pages" class="sidebar__navbar-pages">
                 <li class="active-link" onclick="addActive(this)">

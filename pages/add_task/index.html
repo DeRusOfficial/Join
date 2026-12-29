@@ -17,7 +17,33 @@
     </aside>
 
     <main>
-        <h1>Add task</h1>
+        <header>
+            <h1>Add task</h1>
+        </header>
+
+        <section class="task-form">
+            <div class="task-form__column">
+                <div class="task-form__group">
+                    <label for="task-title">Title<span aria-hidden="true">*</span></label>
+                    <input type="text" id="task-title" name="title" placeholder="Enter a title" required>
+                </div>
+                <div class="task-form__group">
+                    <label for="task-description">Description</label>
+                    <textarea id="description" name="task-description" rows="4" placeholder="Enter a description"></textarea>
+                </div>
+                <div class="task-form__group">
+                    <label for="task-dueDate">Title<span aria-hidden="true">*</span></label>
+                    <input type="date" id="task-dueDate" name="due-date" placeholder="" required>
+                </div>
+            </div>
+
+            <div class="task__form_divider"></div>
+
+            <div class="task-form__column">
+
+            </div>
+            
+        </section>
 
     </main>
 
